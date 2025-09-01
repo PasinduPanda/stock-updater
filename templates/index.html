@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Updater</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Inventory</h1>
+
+    <table>
+        <tr>
+            <th>Product No.</th>
+            <th>Warehouse SKU</th>
+            <th>Available Products Volume</th>
+            <th>Update Stock</th>
+        </tr>
+        {% for item in inventory %}
+        <tr>
+            <td>{{ item['Product No.'] }}</td>
+            <td>{{ item['Warehouse SKU'] }}</td>
+            <td>{{ item['Available Products Volume'] }}</td>
+            <td>
+                <form action="/update" method="post">
+                    <input type="hidden" name="sku" value="{{ item['Warehouse SKU'] }}">
+                    <input type="number" name="stock" value="{{ item['Available Products Volume'] }}">
+                    <input type="submit" value="Update">
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
